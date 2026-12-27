@@ -103,16 +103,21 @@ function disegnaLista(piatti) {
     elenco.className = 'piatti';
     for (const { titolo, file } of piatti) {
         const voce = crea('li');
-        if (FILE_RICETTE.includes(file)) voce.append(Object.assign(crea('a', titolo), { href: indirizzo('ricetta', file) }));
-        else voce.append(titolo, ' ', Object.assign(crea('span', 'ricetta da chiedere'), { className: 'tenue' }));
+        voce.append(FILE_RICETTE.includes(file) ? Object.assign(crea('a', titolo), { href: indirizzo('ricetta', file) }) : titolo);
         elenco.append(voce);
     }
     return elenco;
 }
 
-// ---- Pagina di una ricetta: persone, link, testo ----
+// ---- Pagina di una ricetta: schermo acceso, persone, link, testo ----
 
 const MASSIMO_PERSONE = 20;
+
+// Ai fornelli lo schermo non deve spegnersi. Il browser lo lascia andare quando la pagina non si vede piu', quindi al
+// ritorno si chiede di nuovo; se rifiuta (batteria scarica) lo schermo si spegne come sempre
+function tieniAcceso() {
+    if (document.visibilityState === 'visible') navigator.wakeLock?.request('screen').catch(() => undefined);
+}
 
 // Per chat e messaggi: ingredienti e passi, senza titoletti ne' note, che si leggono dal link in fondo
 function comeTesto(ricetta, persone, link) {
@@ -178,7 +183,6 @@ async function mostra() {
     if (!PAGINA) {
         contenuto.append(crea('p', 'L\'indirizzo non corrisponde a nessuna ricetta o lista. L\'elenco completo è nella Home.'));
     } else if (TIPO === 'lista') {
-        if (PAGINA.nota) contenuto.append(crea('p', PAGINA.nota));
         contenuto.append(disegnaLista(PAGINA.voci));
     } else {
         let testo;
@@ -191,6 +195,8 @@ async function mostra() {
             return;
         }
         mostraRicetta(leggiRicetta(testo), contenuto);
+        tieniAcceso();
+        document.addEventListener('visibilitychange', tieniAcceso);
     }
 }
 

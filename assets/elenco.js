@@ -4,14 +4,13 @@
 const nomeFile = titolo => titolo.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// "## " apre un gruppo, "- " e' una voce, il resto e' la nota del gruppo
+// "## " apre un gruppo, ogni altra riga e' una voce, anche se manca il trattino
 function leggiElenco(testo) {
     const gruppi = [];
     for (const riga of testo.split('\n').map(r => r.trim()).filter(Boolean)) {
-        const [, segno, titolo] = /^(##|-)\s*(.+)$/.exec(riga) || [];
-        if (segno === '##') gruppi.push({ titolo, file: nomeFile(titolo), nota: '', voci: [] });
-        else if (segno) gruppi.at(-1).voci.push({ titolo, file: nomeFile(titolo) });
-        else gruppi.at(-1).nota = `${gruppi.at(-1).nota} ${riga}`.trim();
+        const titolo = riga.replace(/^(##|-)\s*/, '');
+        if (riga.startsWith('##')) gruppi.push({ titolo, file: nomeFile(titolo), voci: [] });
+        else gruppi.at(-1).voci.push({ titolo, file: nomeFile(titolo) });
     }
     return gruppi;
 }

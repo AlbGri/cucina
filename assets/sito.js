@@ -40,8 +40,7 @@ function costruisciMappa() {
 
 function costruisciHome() {
     document.getElementById('gruppi').innerHTML = GRUPPI.map(g => `<section class="fila"><h2>${g.nome}</h2><div class="riquadri larghi">`
-        + g.pagine.map(p => `<a class="riquadro" href="${indirizzo(g.tipo, p.file)}"><span class="r-titolo">${p.titolo}</span>`
-            + (p.nota ? `<span class="r-nota">${p.nota}</span>` : '') + '</a>').join('')
+        + g.pagine.map(p => `<a class="riquadro" href="${indirizzo(g.tipo, p.file)}"><span class="r-titolo">${p.titolo}</span></a>`).join('')
         + '</div></section>').join('');
 }
 

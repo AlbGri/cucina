@@ -41,4 +41,3 @@
 .piatti > li { padding: 8px 0; }
 .piatti > li + li { border-top: 1px solid var(--line); }
 .piatti a { color: inherit; text-underline-offset: 2px; }
-.piatti .tenue { margin-left: 6px; font-size: .88rem; }

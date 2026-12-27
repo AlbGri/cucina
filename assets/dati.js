@@ -8,11 +8,10 @@ const RICETTE = `
 `;
 
 const LISTE = `
-## Lista 1
-Piatti tra cui scegliere quando chiedono cosa cucinare.
+## 1
 - Brodo di pollo
 - Timballo di spaghetti
 - Pasta con i fagiolini
 - Pasta con il radicchio, uvetta e pinoli
-- Carne a bagno maria
+- Carne a bagnomaria
 `;
