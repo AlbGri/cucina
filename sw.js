@@ -1,15 +1,15 @@
 // Copia del sito sul telefono, per usarlo senza rete. Risponde sempre con la copia salvata, se c'e', e intanto
 // la aggiorna dalla rete: una modifica pubblicata si vede dalla visita successiva.
 // Le ricette da salvare vengono da dati.js. VERSIONE si aumenta solo quando un file qui sotto viene tolto o rinominato.
-importScripts('assets/dati.js');
+importScripts('assets/dati.js', 'assets/elenco.js');
 
 const VERSIONE = 'cucina-1';
 const FILE = [
     './', 'index.html', 'ricetta.html', 'lista.html', 'manifest.webmanifest', 'assets/stile-comune.css', 'assets/cucina.css',
-    'assets/dati.js', 'assets/sito.js', 'assets/contenuto.js', 'assets/icona-192.png', 'assets/icona-512.png',
+    'assets/dati.js', 'assets/elenco.js', 'assets/sito.js', 'assets/contenuto.js', 'assets/icona-192.png', 'assets/icona-512.png',
     'assets/caratteri/caratteri.css', 'assets/caratteri/alegreya-latin.woff2', 'assets/caratteri/alegreya-latin-ext.woff2',
     'assets/caratteri/atkinson-next-latin.woff2', 'assets/caratteri/atkinson-next-latin-ext.woff2',
-    ...SEZIONI.flatMap(s => s.ricette.map(r => `ricette/${r.file}.txt`)),
+    ...FILE_RICETTE.map(file => `ricette/${file}.txt`),
 ];
 
 self.addEventListener('install', evento => {

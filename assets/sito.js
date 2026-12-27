@@ -1,9 +1,9 @@
 // Guscio comune: tema, mappa del sito, briciole, riquadri della home. Si carica nella <head> senza defer,
-// dopo dati.js, cosi' il tema scelto vale prima che la pagina si disegni.
+// dopo dati.js ed elenco.js, cosi' il tema scelto vale prima che la pagina si disegni.
 
 const GRUPPI = [
-    ...SEZIONI.map(s => ({ nome: s.nome, tipo: 'ricetta', pagine: s.ricette })),
-    { nome: 'Liste', tipo: 'lista', pagine: LISTE },
+    ...SEZIONI.map(s => ({ nome: s.titolo, tipo: 'ricetta', pagine: s.voci })),
+    { nome: 'Liste', tipo: 'lista', pagine: leggiElenco(LISTE) },
 ].filter(g => g.pagine.length);
 const indirizzo = (tipo, file) => `${tipo}.html?nome=${file}`;
 
@@ -41,7 +41,7 @@ function costruisciMappa() {
 function costruisciHome() {
     document.getElementById('gruppi').innerHTML = GRUPPI.map(g => `<section class="fila"><h2>${g.nome}</h2><div class="riquadri larghi">`
         + g.pagine.map(p => `<a class="riquadro" href="${indirizzo(g.tipo, p.file)}"><span class="r-titolo">${p.titolo}</span>`
-            + `<span class="r-nota">${p.nota}</span></a>`).join('')
+            + (p.nota ? `<span class="r-nota">${p.nota}</span>` : '') + '</a>').join('')
         + '</div></section>').join('');
 }
 

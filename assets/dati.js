@@ -1,15 +1,18 @@
-// I contenuti del sito: da qui vengono la home, la mappa, le briciole e i file che sw.js salva per l'uso senza rete.
-// Ricetta nuova: il testo in ricette/<file>.txt e una riga nella sua sezione.
-const SEZIONI = [
-    { nome: 'Primi', ricette: [
-        { file: 'brodo-di-pollo', titolo: 'Brodo di pollo', nota: 'Con carote, cipolla e sedano.' },
-    ] },
-];
+// I contenuti del sito: "##" per una sezione o una lista, un trattino per ogni ricetta o piatto. Mai nomi di persone.
+// Un piatto porta alla ricetta da solo, se ha lo stesso nome. Il testo della ricetta "Brodo di pollo" sta in
+// ricette/brodo-di-pollo.txt. Se si cambia un nome cambia l'indirizzo, e i link gia' mandati non funzionano piu'.
 
-// Lista di piatti: { file: 'lista-1', titolo: 'Lista 1', nota: '...', piatti: [...] }, mai con nomi di persone.
-// Ogni piatto e' ['Nome del piatto'] oppure, se la ricetta c'e', ['Nome del piatto', 'file-della-ricetta'].
-const LISTE = [
-    { file: 'lista-1', titolo: 'Lista 1', nota: 'Piatti tra cui scegliere quando chiedono cosa cucinare.', piatti: [
-        ['Brodo di pollo', 'brodo-di-pollo'],
-    ] },
-];
+const RICETTE = `
+## Primi
+- Brodo di pollo
+`;
+
+const LISTE = `
+## Lista 1
+Piatti tra cui scegliere quando chiedono cosa cucinare.
+- Brodo di pollo
+- Timballo di spaghetti
+- Pasta con i fagiolini
+- Pasta con il radicchio, uvetta e pinoli
+- Carne a bagno maria
+`;

@@ -101,10 +101,10 @@ function disegnaRicetta(ricetta, fattore) {
 function disegnaLista(piatti) {
     const elenco = crea('ul');
     elenco.className = 'piatti';
-    for (const [nome, ricetta] of piatti) {
+    for (const { titolo, file } of piatti) {
         const voce = crea('li');
-        if (ricetta) voce.append(Object.assign(crea('a', nome), { href: indirizzo('ricetta', ricetta) }));
-        else voce.append(nome, ' ', Object.assign(crea('span', 'ricetta da chiedere'), { className: 'tenue' }));
+        if (FILE_RICETTE.includes(file)) voce.append(Object.assign(crea('a', titolo), { href: indirizzo('ricetta', file) }));
+        else voce.append(titolo, ' ', Object.assign(crea('span', 'ricetta da chiedere'), { className: 'tenue' }));
         elenco.append(voce);
     }
     return elenco;
@@ -178,7 +178,8 @@ async function mostra() {
     if (!PAGINA) {
         contenuto.append(crea('p', 'L\'indirizzo non corrisponde a nessuna ricetta o lista. L\'elenco completo è nella Home.'));
     } else if (TIPO === 'lista') {
-        contenuto.append(crea('p', PAGINA.nota), disegnaLista(PAGINA.piatti));
+        if (PAGINA.nota) contenuto.append(crea('p', PAGINA.nota));
+        contenuto.append(disegnaLista(PAGINA.voci));
     } else {
         let testo;
         try {
