@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it" data-pagina="lista">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'">
+    <title>Cucina</title>
+    <link rel="icon" href="assets/icona-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)"><!-- stile:consentito: colore della barra del telefono, dallo stile comune -->
+    <meta name="theme-color" content="#232025" media="(prefers-color-scheme: dark)"><!-- stile:consentito: come sopra, tema scuro -->
+    <link rel="stylesheet" href="assets/caratteri/caratteri.css">
+    <link rel="stylesheet" href="assets/stile-comune.css">
+    <link rel="stylesheet" href="assets/cucina.css">
+    <script src="assets/dati.js"></script>
+    <script src="assets/sito.js"></script>
+    <script src="assets/contenuto.js" defer></script>
+</head>
+<body>
+<header class="barra">
+    <a class="marchio" href="./">Cucina</a>
+    <span class="briciole"></span>
+    <span class="controlli"><details class="menu">
+        <summary class="btn" title="Menu" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.77 3.05L6.96 1.08h2.08l.19 1.97 1.4.58 1.53-1.26 1.47 1.47-1.26 1.53.58 1.4 1.97.19v2.08l-1.97.19-.58 1.4 1.26 1.53-1.47 1.47-1.53-1.26-1.4.58-.19 1.97H6.96l-.19-1.97-1.4-.58-1.53 1.26-1.47-1.47 1.26-1.53-.58-1.4-1.97-.19V6.96l1.97-.19.58-1.4-1.26-1.53 1.47-1.47 1.53 1.26z"/><circle cx="8" cy="8" r="2"/></svg></summary>
+        <div class="menu-voci">
+            <button type="button" class="btn" id="copia-base">Copia la base per una ricetta nuova</button>
+            <button type="button" class="btn tema" id="tema"><i></i><span></span></button>
+        </div>
+    </details></span>
+</header>
+<div class="pagina">
+    <nav id="mappa" aria-label="Mappa del sito"></nav>
+    <main class="documento">
+        <h1></h1>
+        <div id="contenuto"></div>
+        <footer class="piede">Il codice è sotto licenza AGPL-3.0, i testi sotto CC BY-SA 4.0 ·
+            <a href="https://github.com/AlbGri/cucina">Sorgenti su GitHub</a></footer>
+    </main>
+</div>
+<button type="button" class="btn fab" id="apri-mappa">Mappa</button>
+</body>
+</html>

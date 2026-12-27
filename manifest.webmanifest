@@ -1,0 +1,14 @@
+{
+  "name": "Cucina",
+  "short_name": "Cucina",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f4f6fa",
+  "background_color": "#e7e9ef",
+  "icons": [
+    { "src": "assets/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

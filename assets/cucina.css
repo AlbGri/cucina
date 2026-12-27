@@ -1,0 +1,44 @@
+/* Elementi propri del sito; i valori vengono dalle variabili di stile-comune.css */
+
+/* Menu con la rotellina, come in ragnarok */
+.menu { position: relative; }
+.menu > summary { list-style: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary svg { width: 16px; height: 16px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.menu-voci { position: absolute; right: 0; top: calc(100% + 6px); display: grid; gap: 4px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.menu-voci .btn { border-color: transparent; text-align: left; }
+.menu-voci .btn:hover { background: var(--surface-2); }
+/* sul telefono lo stile comune toglie lo spazio dopo il cerchio, perche' nella barra la scritta sparisce: qui c'e' */
+.menu-voci .tema i { margin-right: 6px; }
+@media (pointer: coarse) { .menu > summary { padding: 9px; } .menu-voci .btn { padding: 11px 9px; } }
+
+/* Persone, link e testo sotto il titolo di una ricetta: sul telefono i due gruppi vanno a capo interi */
+.strumenti { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 8px 0; }
+.porzioni, .esporta { display: flex; gap: 8px; align-items: center; }
+@media (pointer: coarse) { .esporta .btn { padding: 12px 14px; } }
+/* messaggio senza pulsante: stesso margine ai due lati */
+.toast { padding: 8px 14px; }
+.porzioni output { min-width: 7.2em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Sul computer gli ingredienti stanno accanto alla preparazione, il resto sotto a tutta larghezza */
+@media (min-width: 761px) {
+  .ricetta { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 22px; align-items: start; }
+  .ricetta > section:nth-of-type(n+3) { grid-column: 1 / -1; }
+}
+.ricetta h2 { margin-top: 14px; }
+.ricetta .numeri dt { color: inherit; }
+.ricetta .numeri dd { text-align: right; }
+
+/* Passi da seguire ai fornelli: un riquadro per passo, numero nel cerchio */
+.documento .passi { counter-reset: passo; list-style: none; padding-left: 0; }
+.passi > li { position: relative; margin-bottom: 8px; padding: 9px 12px 9px 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.passi > li::before { counter-increment: passo; content: counter(passo); position: absolute; left: 11px; top: 9px; width: 23px; height: 23px;
+  border: 1.5px solid var(--ink); border-radius: 50%; text-align: center; font-weight: 700; font-size: .88rem; line-height: 20px; }
+
+/* Lista di piatti: righe distanziate per il dito, link del colore del testo come negli elenchi lunghi */
+.documento .piatti { list-style: none; padding-left: 0; }
+.piatti > li { padding: 8px 0; }
+.piatti > li + li { border-top: 1px solid var(--line); }
+.piatti a { color: inherit; text-underline-offset: 2px; }
+.piatti .tenue { margin-left: 6px; font-size: .88rem; }
