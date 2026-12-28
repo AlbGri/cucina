@@ -2,6 +2,12 @@
 
 Il ricettario si aggiorna di continuo, quindi le voci sono per data.
 
+## 2026-12-28
+
+- Ricetta della pasta con i fagiolini.
+- Le ricette riferite a voce e non ancora provate hanno un avviso sopra gli ingredienti.
+- Nei passi sono in grassetto i tempi, il fuoco e gli errori da evitare.
+
 ## 2026-12-27
 
 - Prima versione, con il brodo di pollo e la prima lista di piatti.

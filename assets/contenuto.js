@@ -71,18 +71,25 @@ function disegnaIngredienti(righe, fattore) {
     return elenco;
 }
 
+// Le parti fra "**" vanno in grassetto
+function creaRiga(tag, testo) {
+    const elemento = crea(tag);
+    elemento.append(...testo.split('**').map((parte, i) => i % 2 ? crea('b', parte) : parte));
+    return elemento;
+}
+
 // "- " e' una voce, "1. " un passo, il resto un paragrafo
 function disegnaRighe(righe) {
     const pezzi = [];
     for (const riga of righe) {
         const [, segno, contenuto] = /^(-|\d+\.) (.+)$/.exec(riga) || [null, '', riga];
         const tag = segno === '-' ? 'ul' : segno ? 'ol' : 'p';
-        if (tag === 'p') { pezzi.push(crea('p', contenuto)); continue; }
+        if (tag === 'p') { pezzi.push(creaRiga('p', contenuto)); continue; }
         if (pezzi.at(-1)?.localName !== tag) {
             pezzi.push(crea(tag));
             if (tag === 'ol') pezzi.at(-1).className = 'passi';
         }
-        pezzi.at(-1).append(crea('li', contenuto));
+        pezzi.at(-1).append(creaRiga('li', contenuto));
     }
     return pezzi;
 }
@@ -119,13 +126,14 @@ function tieniAcceso() {
     if (document.visibilityState === 'visible') navigator.wakeLock?.request('screen').catch(() => undefined);
 }
 
-// Per chat e messaggi: ingredienti e passi, senza titoletti ne' note, che si leggono dal link in fondo
+// Per chat e messaggi: ingredienti e passi, senza titoletti ne' note, che si leggono dal link in fondo. I segni del
+// grassetto si tolgono, perche' molte app mostrerebbero gli asterischi
 function comeTesto(ricetta, persone, link) {
     const fattore = persone ? persone / ricetta.persone : 1;
     const blocchi = ricetta.sezioni.filter(s => s.titolo !== 'Note').map(({ titolo, righe }) => titolo === 'Ingredienti'
         ? ingredienti(righe, fattore).map(([nome, valore]) => valore ? `- ${nome}: ${valore}` : `- ${nome}`) : righe);
     const testa = [PAGINA.titolo + (persone ? `, ${perPersone(persone).toLowerCase()}` : ''), ...ricetta.apertura];
-    return [testa, ...blocchi, [link]].map(b => b.join('\n')).join('\n\n');
+    return [testa, ...blocchi, [link]].map(b => b.join('\n')).join('\n\n').replaceAll('**', '');
 }
 
 function mostraRicetta(ricetta, contenuto) {

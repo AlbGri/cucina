@@ -5,6 +5,7 @@
 const RICETTE = `
 ## Primi
 - Brodo di pollo
+- Pasta con i fagiolini
 `;
 
 const LISTE = `

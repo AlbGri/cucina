@@ -28,9 +28,12 @@ Per 3 persone.
 
 ## Preparazione
 1. Sbuccia le carote.
+2. Cuoci **a fuoco basso per 20 minuti**.
 ```
 
 Le quantità che cominciano con un numero si ricalcolano. I pezzi restano interi, quelli segnati `(divisibile)` e le misure come i cucchiai arrivano al mezzo, i pesi si arrotondano. Il resto non cambia. Senza la riga "Per 3 persone" la ricetta ha una dose sola, come serve per i dolci che dipendono dallo stampo.
+
+Nei passi, le parti fra doppi asterischi vanno in grassetto.
 
 ## Licenza
 

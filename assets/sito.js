@@ -71,7 +71,7 @@ Per 3 persone.
 
 ## Preparazione
 1. Primo passo
-2. Passo con il tempo e il fuoco, per esempio 20 minuti a fuoco basso
+2. Passo con il tempo e il fuoco, per esempio **20 minuti a fuoco basso**
 
 ## Note
 - Consigli, sostituzioni, dove comprare
